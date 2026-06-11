@@ -1,0 +1,25 @@
+.container {
+  display: inline;
+}
+
+.ltr {
+  direction: ltr;
+}
+
+.rtl {
+  direction: rtl;
+  font-family: var(--font-hebrew);
+  unicode-bidi: embed;
+}
+
+.syllable {
+  transition: color 0.15s ease, opacity 0.15s ease;
+  opacity: 0.65;
+}
+
+.highlighted {
+  color: var(--accent-gold);
+  opacity: 1;
+  text-shadow: 0 0 14px rgba(255, 215, 0, 0.55);
+  transition: color 0.15s ease, opacity 0.15s ease;
+}
