@@ -86,8 +86,8 @@
 /* Letter grid */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
-  gap: 0.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 0.7rem;
   width: 100%;
   max-width: 600px;
 }
@@ -97,10 +97,10 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.15rem;
+  gap: 0.3rem;
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 14px;
+  border-radius: 18px;
   padding: 0.6rem 0.4rem;
   cursor: pointer;
   transition: background 0.15s, transform 0.15s, border-color 0.15s;
@@ -111,6 +111,7 @@
   background: rgba(255,255,255,0.1);
   transform: scale(1.06);
 }
+.tile:active { transform: scale(0.96); }
 
 .tileActive {
   background: color-mix(in srgb, var(--tile-color, #A855F7) 20%, var(--card-bg));
@@ -120,14 +121,14 @@
 }
 
 .tileChar {
-  font-size: 1.8rem;
+  font-size: 2.6rem;
   font-weight: 700;
   line-height: 1;
   color: var(--text-light);
 }
 
 .tileName {
-  font-size: 0.6rem;
+  font-size: 0.8rem;
   color: var(--text-dim);
   letter-spacing: 0.04em;
 }

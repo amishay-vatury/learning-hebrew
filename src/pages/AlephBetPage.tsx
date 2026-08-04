@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { alphabet } from '../data/alphabet';
 import { LetterCard } from '../components/LetterCard';
 import { useHebrewSpeech } from '../hooks/useHebrewSpeech';
+import { useSwipe } from '../hooks/useSwipe';
 import styles from './AlephBetPage.module.css';
 
 export function AlephBetPage() {
@@ -33,12 +34,14 @@ export function AlephBetPage() {
     setCurrentIndex(i => (i + 1) % alphabet.length);
   };
 
+  const swipe = useSwipe(next, prev);
+
   const letter = alphabet[currentIndex];
 
   return (
     <div className={styles.page}>
       <header className={styles.header}>
-        <button className={styles.backBtn} onClick={() => navigate('/')}>← Home</button>
+        <button className={styles.backBtn} onClick={() => navigate('/')}>🏠 Home</button>
         <div className={styles.headerText}>
           <span className={`${styles.pageTitleHe} hebrew`}>אָלֶף-בֵּית</span>
           <span className={styles.pageTitleEn}>The Alphabet</span>
@@ -61,27 +64,18 @@ export function AlephBetPage() {
         ))}
       </div>
 
-      <main className={styles.main}>
+      {/* Swipe left/right on the card to move between letters */}
+      <main
+        className={styles.main}
+        onPointerDown={swipe.onPointerDown}
+        onPointerUp={swipe.onPointerUp}
+      >
         <LetterCard
           letter={letter}
           isPlaying={speech.isPlaying}
           onSpeak={() => speech.speakHebrew(letter.narratedText)}
         />
       </main>
-
-      <nav className={styles.nav}>
-        <button className={styles.navBtn} onClick={prev} aria-label="Previous letter">
-          ◀ Prev
-        </button>
-        <button
-          className={styles.navBtn}
-          style={{ '--nav-color': letter.accentColor } as React.CSSProperties}
-          onClick={next}
-          aria-label="Next letter"
-        >
-          Next ▶
-        </button>
-      </nav>
     </div>
   );
 }

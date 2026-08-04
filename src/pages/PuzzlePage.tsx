@@ -197,7 +197,7 @@ export function PuzzlePage() {
       <CelebrationOverlay visible={state.status === 'correct'} />
 
       <header className={styles.header}>
-        <button className={styles.backBtn} onClick={() => navigate('/')}>← Home</button>
+        <button className={styles.backBtn} onClick={() => navigate('/')}>🏠 Home</button>
         <div className={styles.score}>
           <span className={styles.scoreStar}>⭐</span>
           <span className={styles.scoreNum}>{state.score}</span>
@@ -224,7 +224,7 @@ export function PuzzlePage() {
       {/* Status label */}
       <div className={styles.statusLabel}>
         {state.status === 'listening' && <span className={styles.labelListening}>🎧 Listen...</span>}
-        {state.status === 'solving' && <span className={styles.labelSolving}>Spell the Hebrew word! →</span>}
+        {state.status === 'solving' && <span className={styles.labelSolving}>Spell the Hebrew word! ←</span>}
         {state.status === 'wrong' && <span className={styles.labelWrong}>❌ Try again!</span>}
       </div>
 

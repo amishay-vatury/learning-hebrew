@@ -43,7 +43,7 @@ export function PronunciationPage() {
   return (
     <div className={styles.page}>
       <header className={styles.header}>
-        <button className={styles.backBtn} onClick={() => navigate('/')}>← Home</button>
+        <button className={styles.backBtn} onClick={() => navigate('/')}>🏠 Home</button>
         <div className={styles.headerText}>
           <span className={`${styles.pageTitleHe} hebrew`}>הֲגִיָּה</span>
           <span className={styles.pageTitleEn}>Pronunciation</span>
@@ -80,8 +80,12 @@ export function PronunciationPage() {
               : undefined}
             onClick={() => handleSelect(letter)}
           >
-            <span className={`${styles.tileChar} hebrew`}>{letter.letter}</span>
-            <span className={styles.tileName}>{letter.nameTranslit}</span>
+            <span className={`${styles.tileChar} hebrew`}>
+              {group === 'finals' && letter.finalForm ? letter.finalForm : letter.letter}
+            </span>
+            <span className={styles.tileName}>
+              {group === 'finals' && letter.finalForm ? `${letter.nameTranslit} sofit` : letter.nameTranslit}
+            </span>
           </button>
         ))}
       </div>

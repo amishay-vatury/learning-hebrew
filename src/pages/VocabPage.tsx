@@ -8,6 +8,7 @@ import {
 import type { VocabCategory, VocabWord } from '../data/vocabulary';
 import { SyllableHighlighter } from '../components/SyllableHighlighter';
 import { useHebrewSpeech } from '../hooks/useHebrewSpeech';
+import { useSwipe } from '../hooks/useSwipe';
 import styles from './VocabPage.module.css';
 
 const CATEGORIES: VocabCategory[] = ['animals', 'colors', 'numbers', 'family', 'body', 'food'];
@@ -90,10 +91,14 @@ export function VocabPage() {
     setWordIndex(idx);
   };
 
+  const goPrev = () => goToWord((wordIndex - 1 + words.length) % words.length);
+  const goNext = () => goToWord((wordIndex + 1) % words.length);
+  const swipe = useSwipe(goNext, goPrev);
+
   return (
     <div className={styles.page}>
       <header className={styles.header}>
-        <button className={styles.backBtn} onClick={() => navigate('/')}>← Home</button>
+        <button className={styles.backBtn} onClick={() => navigate('/')}>🏠 Home</button>
         <div className={styles.headerText}>
           <span className={`${styles.pageTitleHe} hebrew`}>מִלִּים</span>
           <span className={styles.pageTitleEn}>Hebrew Words</span>
@@ -120,8 +125,12 @@ export function VocabPage() {
         })}
       </div>
 
-      {/* Word card */}
-      <main className={styles.main}>
+      {/* Word card — swipe left/right to move between words */}
+      <main
+        className={styles.main}
+        onPointerDown={swipe.onPointerDown}
+        onPointerUp={swipe.onPointerUp}
+      >
         <div className={styles.card} key={word.id}>
           <div className={styles.emoji}>{word.emoji}</div>
 
@@ -167,14 +176,8 @@ export function VocabPage() {
         </div>
       </main>
 
-      {/* Navigation */}
+      {/* Pagination dots — tap to jump directly to a word */}
       <nav className={styles.nav}>
-        <button
-          className={styles.navBtn}
-          onClick={() => goToWord((wordIndex - 1 + words.length) % words.length)}
-        >
-          ◀ Prev
-        </button>
         <div className={styles.navDots}>
           {words.map((_, i) => (
             <button
@@ -185,12 +188,6 @@ export function VocabPage() {
             />
           ))}
         </div>
-        <button
-          className={styles.navBtn}
-          onClick={() => goToWord((wordIndex + 1) % words.length)}
-        >
-          Next ▶
-        </button>
       </nav>
     </div>
   );
