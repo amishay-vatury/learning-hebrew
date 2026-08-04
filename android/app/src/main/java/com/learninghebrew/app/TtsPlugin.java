@@ -42,29 +42,49 @@ public class TtsPlugin extends Plugin implements TextToSpeech.OnInitListener {
 
     @Override
     public void onInit(int status) {
-        if (status == TextToSpeech.SUCCESS) {
-            int result = tts.setLanguage(Locale.US);
-            if (result != TextToSpeech.LANG_MISSING_DATA && result != TextToSpeech.LANG_NOT_SUPPORTED) {
-                ready = true;
-            }
-        }
+        // Engine is ready; the language is selected per-utterance in speak(),
+        // since this app needs both Hebrew and English voices.
+        ready = status == TextToSpeech.SUCCESS;
     }
 
     @PluginMethod
     public void speak(PluginCall call) {
         String text = call.getString("text");
+        String lang = call.getString("lang", "en-US");
         Float rate = call.getFloat("rate", 0.85f);
+        Float pitch = call.getFloat("pitch", 1.0f);
+
+        JSObject result = new JSObject();
 
         if (text == null || text.isEmpty()) {
-            call.resolve();
+            result.put("success", false);
+            result.put("reason", "empty-text");
+            call.resolve(result);
             return;
         }
 
-        if (ready) {
-            tts.setSpeechRate(rate != null ? rate : 0.85f);
-            tts.speak(text, TextToSpeech.QUEUE_FLUSH, new Bundle(), "tts-utterance");
+        if (!ready) {
+            result.put("success", false);
+            result.put("reason", "engine-not-ready");
+            call.resolve(result);
+            return;
         }
-        call.resolve();
+
+        Locale locale = Locale.forLanguageTag(lang);
+        int langResult = tts.setLanguage(locale);
+        if (langResult == TextToSpeech.LANG_MISSING_DATA || langResult == TextToSpeech.LANG_NOT_SUPPORTED) {
+            result.put("success", false);
+            result.put("reason", "lang-unsupported");
+            call.resolve(result);
+            return;
+        }
+
+        tts.setSpeechRate(rate != null ? rate : 0.85f);
+        tts.setPitch(pitch != null ? pitch : 1.0f);
+        tts.speak(text, TextToSpeech.QUEUE_FLUSH, new Bundle(), "tts-utterance");
+
+        result.put("success", true);
+        call.resolve(result);
     }
 
     @PluginMethod

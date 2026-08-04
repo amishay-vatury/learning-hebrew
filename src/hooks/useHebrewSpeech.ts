@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
+import { Capacitor, registerPlugin, PluginListenerHandle } from '@capacitor/core';
 
 export interface UseHebrewSpeechReturn {
   isPlaying: boolean;
@@ -7,6 +8,20 @@ export interface UseHebrewSpeechReturn {
   stop: () => void;
   supported: boolean;
 }
+
+interface TtsSpeakResult {
+  success: boolean;
+  reason?: string;
+}
+
+interface TtsPluginInterface {
+  speak(options: { text: string; lang: string; rate?: number; pitch?: number }): Promise<TtsSpeakResult>;
+  stop(): Promise<void>;
+  addListener(eventName: 'ttsDone', listenerFunc: () => void): Promise<PluginListenerHandle>;
+}
+
+const Tts = registerPlugin<TtsPluginInterface>('Tts');
+const isNative = Capacitor.isNativePlatform();
 
 function pickVoice(lang: string): SpeechSynthesisVoice | null {
   const voices = window.speechSynthesis.getVoices();
@@ -31,11 +46,25 @@ function pickEnglishVoice(): SpeechSynthesisVoice | null {
 
 export function useHebrewSpeech(): UseHebrewSpeechReturn {
   const supported =
-    typeof window !== 'undefined' && 'speechSynthesis' in window;
+    isNative || (typeof window !== 'undefined' && 'speechSynthesis' in window);
   const [isPlaying, setIsPlaying] = useState(false);
   const cancelledRef = useRef(false);
+  const onDoneRef = useRef<(() => void) | undefined>(undefined);
 
   useEffect(() => {
+    if (isNative) {
+      const listener = Tts.addListener('ttsDone', () => {
+        setIsPlaying(false);
+        const done = onDoneRef.current;
+        onDoneRef.current = undefined;
+        if (!cancelledRef.current) done?.();
+      });
+      return () => {
+        listener.then(handle => handle.remove());
+        Tts.stop();
+      };
+    }
+
     if (!supported) return;
     window.speechSynthesis.getVoices();
     const handler = () => window.speechSynthesis.getVoices();
@@ -48,12 +77,36 @@ export function useHebrewSpeech(): UseHebrewSpeechReturn {
 
   const stop = () => {
     cancelledRef.current = true;
-    if (supported) window.speechSynthesis.cancel();
+    onDoneRef.current = undefined;
+    if (isNative) {
+      Tts.stop();
+    } else if (supported) {
+      window.speechSynthesis.cancel();
+    }
     setIsPlaying(false);
+  };
+
+  const speakNative = (text: string, lang: string, rate: number, pitch: number, onDone?: () => void) => {
+    cancelledRef.current = false;
+    onDoneRef.current = onDone;
+    setIsPlaying(true);
+    Tts.speak({ text, lang, rate, pitch }).then(result => {
+      if (!result.success) {
+        setIsPlaying(false);
+        onDoneRef.current = undefined;
+        if (!cancelledRef.current) onDone?.();
+      }
+    });
   };
 
   const speakHebrew = (text: string, onDone?: () => void) => {
     if (!supported) return;
+
+    if (isNative) {
+      speakNative(text, 'he-IL', 0.75, 1.1, onDone);
+      return;
+    }
+
     cancelledRef.current = false;
     window.speechSynthesis.cancel();
 
@@ -79,6 +132,12 @@ export function useHebrewSpeech(): UseHebrewSpeechReturn {
 
   const speakEnglish = (text: string, onDone?: () => void) => {
     if (!supported) return;
+
+    if (isNative) {
+      speakNative(text, 'en-US', 0.9, 1.0, onDone);
+      return;
+    }
+
     cancelledRef.current = false;
     window.speechSynthesis.cancel();
 
