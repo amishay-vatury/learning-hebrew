@@ -8,3 +8,10 @@ dist-ssr/
 
 # Capacitor — generated web assets (rebuilt by CI before each APK build)
 android/app/src/main/assets/public/
+
+# Local Android build artifacts (machine-specific, rebuilt by CI/Gradle)
+android/local.properties
+android/.gradle/
+android/build/
+android/app/build/
+android/capacitor-cordova-android-plugins/build/
