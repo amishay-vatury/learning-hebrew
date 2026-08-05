@@ -51,7 +51,7 @@ export function CelebrationOverlay({ visible }: Props) {
       <div className={styles.message}>
         <div className={styles.stars}>⭐ ⭐ ⭐</div>
         <div className={`${styles.textHe} hebrew`}>כָּל הַכָּבוֹד!</div>
-        <div className={styles.textEn}>Well done!</div>
+        <div className={styles.textEn}>Gut gemacht!</div>
       </div>
     </div>
   );

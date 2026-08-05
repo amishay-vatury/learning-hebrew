@@ -13,7 +13,7 @@ export function LetterCard({ letter, onSpeak, isPlaying }: Props) {
       <div className={styles.letterWrap}>
         <span className={`${styles.letter} hebrew`}>{letter.letter}</span>
         {letter.finalForm && (
-          <span className={styles.finalForm} title="Final form">
+          <span className={styles.finalForm} title="Schlussform">
             ← {letter.finalForm}
           </span>
         )}
@@ -29,12 +29,12 @@ export function LetterCard({ letter, onSpeak, isPlaying }: Props) {
       <button
         className={styles.exampleBtn}
         onClick={onSpeak}
-        aria-label={`Hear ${letter.nameTranslit}: ${letter.exampleWordEnglish}`}
+        aria-label={`${letter.nameTranslit} hören: ${letter.exampleWordGerman}`}
       >
         <span className={styles.emoji}>{letter.exampleEmoji}</span>
         <div className={styles.exampleText}>
           <span className={`${styles.exampleHebrew} hebrew`}>{letter.exampleWordHebrew}</span>
-          <span className={styles.exampleEnglish}>{letter.exampleWordEnglish}</span>
+          <span className={styles.exampleEnglish}>{letter.exampleWordGerman}</span>
         </div>
         <span className={`${styles.speakerIcon} ${isPlaying ? styles.playing : ''}`}>
           🔊

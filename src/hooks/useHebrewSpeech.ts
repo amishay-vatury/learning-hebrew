@@ -4,7 +4,7 @@ import { Capacitor, registerPlugin, PluginListenerHandle } from '@capacitor/core
 export interface UseHebrewSpeechReturn {
   isPlaying: boolean;
   speakHebrew: (text: string, onDone?: () => void) => void;
-  speakEnglish: (text: string, onDone?: () => void) => void;
+  speakGerman: (text: string, onDone?: () => void) => void;
   stop: () => void;
   supported: boolean;
 }
@@ -32,14 +32,14 @@ function pickVoice(lang: string): SpeechSynthesisVoice | null {
   );
 }
 
-function pickEnglishVoice(): SpeechSynthesisVoice | null {
+function pickGermanVoice(): SpeechSynthesisVoice | null {
   const voices = window.speechSynthesis.getVoices();
   const lc = (v: SpeechSynthesisVoice) => v.name.toLowerCase();
   return (
-    voices.find(v => lc(v).includes('natural')) ??
-    voices.find(v => lc(v) === 'google us english') ??
-    voices.find(v => v.lang === 'en-US') ??
-    voices.find(v => v.lang.startsWith('en')) ??
+    voices.find(v => lc(v).includes('natural') && v.lang.startsWith('de')) ??
+    voices.find(v => lc(v) === 'google deutsch') ??
+    voices.find(v => v.lang === 'de-DE') ??
+    voices.find(v => v.lang.startsWith('de')) ??
     null
   );
 }
@@ -130,11 +130,11 @@ export function useHebrewSpeech(): UseHebrewSpeechReturn {
     window.speechSynthesis.speak(utterance);
   };
 
-  const speakEnglish = (text: string, onDone?: () => void) => {
+  const speakGerman = (text: string, onDone?: () => void) => {
     if (!supported) return;
 
     if (isNative) {
-      speakNative(text, 'en-US', 0.9, 1.0, onDone);
+      speakNative(text, 'de-DE', 0.9, 1.0, onDone);
       return;
     }
 
@@ -142,10 +142,10 @@ export function useHebrewSpeech(): UseHebrewSpeechReturn {
     window.speechSynthesis.cancel();
 
     const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = 'en-US';
+    utterance.lang = 'de-DE';
     utterance.rate = 0.9;
     utterance.pitch = 1.0;
-    const voice = pickEnglishVoice();
+    const voice = pickGermanVoice();
     if (voice) utterance.voice = voice;
 
     utterance.onstart = () => setIsPlaying(true);
@@ -161,5 +161,5 @@ export function useHebrewSpeech(): UseHebrewSpeechReturn {
     window.speechSynthesis.speak(utterance);
   };
 
-  return { isPlaying, speakHebrew, speakEnglish, stop, supported };
+  return { isPlaying, speakHebrew, speakGerman, stop, supported };
 }

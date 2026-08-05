@@ -41,16 +41,16 @@ export function AlephBetPage() {
   return (
     <div className={styles.page}>
       <header className={styles.header}>
-        <button className={styles.backBtn} onClick={() => navigate('/')}>🏠 Home</button>
+        <button className={styles.backBtn} onClick={() => navigate('/')}>🏠 Start</button>
         <div className={styles.headerText}>
           <span className={`${styles.pageTitleHe} hebrew`}>אָלֶף-בֵּית</span>
-          <span className={styles.pageTitleEn}>The Alphabet</span>
+          <span className={styles.pageTitleEn}>Das Alphabet</span>
         </div>
         <div className={styles.counter}>{currentIndex + 1} / {alphabet.length}</div>
       </header>
 
       {/* Progress dots */}
-      <div className={styles.progressDots} role="tablist" aria-label="Alphabet progress">
+      <div className={styles.progressDots} role="tablist" aria-label="Alphabet-Fortschritt">
         {alphabet.map((l, i) => (
           <button
             key={l.id}

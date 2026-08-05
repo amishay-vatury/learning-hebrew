@@ -8,33 +8,33 @@ const SECTIONS = [
     path: '/alephbet',
     emoji: '📖',
     titleHe: 'אָלֶף-בֵּית',
-    titleEn: 'The Alphabet',
+    titleEn: 'Das Alphabet',
     color: '#E84393',
-    description: 'Learn the Hebrew letters',
+    description: 'Lerne die hebräischen Buchstaben',
   },
   {
     path: '/vocabulary',
     emoji: '🌍',
     titleHe: 'מִלִּים',
-    titleEn: 'Hebrew Words',
+    titleEn: 'Hebräische Wörter',
     color: '#00BCD4',
-    description: 'English & Hebrew word pairs',
+    description: 'Deutsche & hebräische Wortpaare',
   },
   {
     path: '/pronunciation',
     emoji: '🗣️',
     titleHe: 'הֲגִיָּה',
-    titleEn: 'How to Speak',
+    titleEn: 'Aussprache',
     color: '#4ADE80',
-    description: 'Sounds & pronunciation',
+    description: 'Laute & Aussprache',
   },
   {
     path: '/puzzle',
     emoji: '🎮',
     titleHe: 'מִשְׂחָק',
-    titleEn: 'Word Game',
+    titleEn: 'Wortspiel',
     color: '#FFD700',
-    description: 'Spell Hebrew words!',
+    description: 'Buchstabiere hebräische Wörter!',
   },
 ];
 
@@ -87,10 +87,10 @@ export function WelcomePage() {
       <header className={styles.header}>
         <div className={styles.greeting}>
           <span className={`${styles.shalom} hebrew`}>שָׁלוֹם! 👋</span>
-          <h1 className={styles.title}>Learning Hebrew</h1>
+          <h1 className={styles.title}>Hebräisch lernen</h1>
           <p className={styles.subtitle}>לומד עברית</p>
         </div>
-        <p className={styles.hint}>Tap anywhere to hear a greeting!</p>
+        <p className={styles.hint}>Tippe irgendwo, um eine Begrüßung zu hören!</p>
       </header>
 
       <main className={styles.grid}>

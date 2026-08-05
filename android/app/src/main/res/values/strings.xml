@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Learning Hebrew</string>
-    <string name="title_activity_main">Learning Hebrew</string>
+    <string name="app_name">Hebräisch lernen</string>
+    <string name="title_activity_main">Hebräisch lernen</string>
     <string name="package_name">com.learninghebrew.app</string>
     <string name="custom_url_scheme">com.learninghebrew.app</string>
 </resources>

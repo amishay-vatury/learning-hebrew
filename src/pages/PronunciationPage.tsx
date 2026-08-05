@@ -11,9 +11,9 @@ const GUTTURAL_IDS = ['aleph', 'he', 'chet', 'ayin'];
 const FINAL_IDS = ['kaf', 'mem', 'nun', 'pe', 'tzadi'];
 
 const GROUP_LABELS: Record<LetterGroup, { label: string; emoji: string }> = {
-  all:      { label: 'All Letters', emoji: '🔤' },
-  gutturals: { label: 'Throat Sounds', emoji: '🗣️' },
-  finals:   { label: 'Final Forms', emoji: '🔚' },
+  all:      { label: 'Alle Buchstaben', emoji: '🔤' },
+  gutturals: { label: 'Kehllaute', emoji: '🗣️' },
+  finals:   { label: 'Schlussformen', emoji: '🔚' },
 };
 
 export function PronunciationPage() {
@@ -43,10 +43,10 @@ export function PronunciationPage() {
   return (
     <div className={styles.page}>
       <header className={styles.header}>
-        <button className={styles.backBtn} onClick={() => navigate('/')}>🏠 Home</button>
+        <button className={styles.backBtn} onClick={() => navigate('/')}>🏠 Start</button>
         <div className={styles.headerText}>
           <span className={`${styles.pageTitleHe} hebrew`}>הֲגִיָּה</span>
-          <span className={styles.pageTitleEn}>Pronunciation</span>
+          <span className={styles.pageTitleEn}>Aussprache</span>
         </div>
         <div className={styles.spacer} />
       </header>
@@ -69,7 +69,7 @@ export function PronunciationPage() {
             ))}
           </div>
 
-          <div className={styles.grid} role="listbox" aria-label="Hebrew letters">
+          <div className={styles.grid} role="listbox" aria-label="Hebräische Buchstaben">
             {filteredLetters.map(letter => (
               <button
                 key={letter.id}
@@ -105,7 +105,7 @@ export function PronunciationPage() {
                 </span>
                 {selected.finalForm && (
                   <div className={styles.finalFormWrap}>
-                    <span className={styles.finalLabel}>Final form:</span>
+                    <span className={styles.finalLabel}>Schlussform:</span>
                     <span className={`${styles.finalChar} hebrew`}>{selected.finalForm}</span>
                   </div>
                 )}
@@ -120,7 +120,7 @@ export function PronunciationPage() {
                 <div className={styles.exampleRow}>
                   <span className={styles.exEmoji}>{selected.exampleEmoji}</span>
                   <span className={`${styles.exHebrew} hebrew`}>{selected.exampleWordHebrew}</span>
-                  <span className={styles.exEnglish}>— {selected.exampleWordEnglish}</span>
+                  <span className={styles.exEnglish}>— {selected.exampleWordGerman}</span>
                 </div>
               </div>
 
@@ -129,11 +129,11 @@ export function PronunciationPage() {
                 style={{ '--btn-color': selected.accentColor } as React.CSSProperties}
                 onClick={() => speech.speakHebrew(selected.narratedText)}
               >
-                🔊 Hear it!
+                🔊 Anhören!
               </button>
             </div>
           ) : (
-            <p className={styles.hint}>Tap any letter to hear it and see details</p>
+            <p className={styles.hint}>Tippe einen Buchstaben an, um ihn zu hören und Details zu sehen</p>
           )}
         </div>
       </div>

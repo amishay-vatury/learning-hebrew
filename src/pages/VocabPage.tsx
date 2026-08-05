@@ -17,7 +17,7 @@ export function VocabPage() {
   const navigate = useNavigate();
   const [activeCategory, setActiveCategory] = useState<VocabCategory>('animals');
   const [wordIndex, setWordIndex] = useState(0);
-  const [phase, setPhase] = useState<'idle' | 'en' | 'he'>('idle');
+  const [phase, setPhase] = useState<'idle' | 'de' | 'he'>('idle');
   const [sylIdx, setSylIdx] = useState(-1);
   const speech = useHebrewSpeech();
   const speechRef = useRef(speech);
@@ -64,11 +64,11 @@ export function VocabPage() {
   const handleSpeak = () => {
     speech.stop();
     clearTimer();
-    setPhase('en');
+    setPhase('de');
     setSylIdx(0);
-    startSylTimer(word.englishSyllables.length, 350);
+    startSylTimer(word.germanSyllables.length, 350);
 
-    speech.speakEnglish(word.english, () => {
+    speech.speakGerman(word.german, () => {
       clearTimer();
       setSylIdx(-1);
       setPhase('he');
@@ -98,10 +98,10 @@ export function VocabPage() {
   return (
     <div className={styles.page}>
       <header className={styles.header}>
-        <button className={styles.backBtn} onClick={() => navigate('/')}>🏠 Home</button>
+        <button className={styles.backBtn} onClick={() => navigate('/')}>🏠 Start</button>
         <div className={styles.headerText}>
           <span className={`${styles.pageTitleHe} hebrew`}>מִלִּים</span>
-          <span className={styles.pageTitleEn}>Hebrew Words</span>
+          <span className={styles.pageTitleEn}>Hebräische Wörter</span>
         </div>
         <div className={styles.counter}>{wordIndex + 1}/{words.length}</div>
       </header>
@@ -109,7 +109,7 @@ export function VocabPage() {
       {/* Category tabs */}
       <div className={styles.tabs} role="tablist">
         {CATEGORIES.map(cat => {
-          const { en, emoji } = categoryLabels[cat];
+          const { de, emoji } = categoryLabels[cat];
           return (
             <button
               key={cat}
@@ -119,7 +119,7 @@ export function VocabPage() {
               onClick={() => setActiveCategory(cat)}
             >
               <span>{emoji}</span>
-              <span>{en}</span>
+              <span>{de}</span>
             </button>
           );
         })}
@@ -135,14 +135,14 @@ export function VocabPage() {
           <div className={styles.emoji}>{word.emoji}</div>
 
           <div className={styles.wordPair}>
-            {/* English side */}
+            {/* German side */}
             <div className={styles.englishSide}>
-              <div className={styles.langLabel}>English</div>
+              <div className={styles.langLabel}>Deutsch</div>
               <div className={styles.wordText}>
                 <SyllableHighlighter
-                  syllables={word.englishSyllables}
+                  syllables={word.germanSyllables}
                   currentIndex={sylIdx}
-                  isActive={phase === 'en'}
+                  isActive={phase === 'de'}
                   isRTL={false}
                   className={styles.wordMain}
                 />
@@ -153,7 +153,7 @@ export function VocabPage() {
             <button
               className={`${styles.speakerBtn} ${speech.isPlaying ? styles.playing : ''}`}
               onClick={handleSpeak}
-              aria-label="Hear pronunciation"
+              aria-label="Aussprache hören"
             >
               🔊
             </button>
@@ -184,7 +184,7 @@ export function VocabPage() {
               key={i}
               className={`${styles.navDot} ${i === wordIndex ? styles.navDotActive : ''}`}
               onClick={() => goToWord(i)}
-              aria-label={`Word ${i + 1}`}
+              aria-label={`Wort ${i + 1}`}
             />
           ))}
         </div>

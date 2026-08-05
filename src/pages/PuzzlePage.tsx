@@ -197,7 +197,7 @@ export function PuzzlePage() {
       <CelebrationOverlay visible={state.status === 'correct'} />
 
       <header className={styles.header}>
-        <button className={styles.backBtn} onClick={() => navigate('/')}>🏠 Home</button>
+        <button className={styles.backBtn} onClick={() => navigate('/')}>🏠 Start</button>
         <div className={styles.score}>
           <span className={styles.scoreStar}>⭐</span>
           <span className={styles.scoreNum}>{state.score}</span>
@@ -209,13 +209,13 @@ export function PuzzlePage() {
       <div className={styles.prompt}>
         <div className={styles.promptEmoji}>{word.emoji}</div>
         <div className={styles.promptInfo}>
-          <span className={styles.promptEn}>{word.english}</span>
+          <span className={styles.promptEn}>{word.german}</span>
           <span className={styles.promptTranslit}>{word.transliteration}</span>
         </div>
         <button
           className={`${styles.replayBtn} ${speech.isPlaying ? styles.playing : ''}`}
           onClick={() => speech.speakHebrew(word.hebrew)}
-          aria-label="Hear word again"
+          aria-label="Wort noch einmal hören"
         >
           🔊
         </button>
@@ -223,15 +223,15 @@ export function PuzzlePage() {
 
       {/* Status label */}
       <div className={styles.statusLabel}>
-        {state.status === 'listening' && <span className={styles.labelListening}>🎧 Listen...</span>}
-        {state.status === 'solving' && <span className={styles.labelSolving}>Spell the Hebrew word! ←</span>}
-        {state.status === 'wrong' && <span className={styles.labelWrong}>❌ Try again!</span>}
+        {state.status === 'listening' && <span className={styles.labelListening}>🎧 Hör zu...</span>}
+        {state.status === 'solving' && <span className={styles.labelSolving}>Buchstabiere das hebräische Wort! ←</span>}
+        {state.status === 'wrong' && <span className={styles.labelWrong}>❌ Versuch's noch mal!</span>}
       </div>
 
       {/* Answer slots (RTL: first letter on right) */}
       <div
         className={`${styles.answerRow} rtl-container ${state.status === 'wrong' ? styles.shake : ''}`}
-        aria-label="Answer slots"
+        aria-label="Antwortfelder"
       >
         {correctLetters.map((correctLetter, i) => {
           // .answerRow already has direction: rtl, which places the first
@@ -256,14 +256,14 @@ export function PuzzlePage() {
       </div>
 
       {/* Scrambled tiles */}
-      <div className={styles.tiles} aria-label="Letter tiles">
+      <div className={styles.tiles} aria-label="Buchstabenkacheln">
         {state.tiles.map(tile => (
           <button
             key={tile.id}
             className={`${styles.tile} ${tile.placed ? styles.tilePlaced : ''}`}
             onClick={() => handleTileTap(tile)}
             disabled={tile.placed || state.status !== 'solving'}
-            aria-label={`Letter ${tile.letter}`}
+            aria-label={`Buchstabe ${tile.letter}`}
           >
             <span className="hebrew">{tile.letter}</span>
           </button>
@@ -277,10 +277,10 @@ export function PuzzlePage() {
           onClick={() => dispatch({ type: 'REMOVE_LAST' })}
           disabled={state.status !== 'solving' || state.placed.length === 0}
         >
-          ⌫ Erase
+          ⌫ Löschen
         </button>
         <button className={styles.repeatBtn} onClick={handleRepeat}>
-          🔄 Repeat word
+          🔄 Wort wiederholen
         </button>
       </div>
     </div>
