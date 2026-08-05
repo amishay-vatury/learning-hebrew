@@ -51,89 +51,92 @@ export function PronunciationPage() {
         <div className={styles.spacer} />
       </header>
 
-      {/* Group filter */}
-      <div className={styles.tabs} role="tablist">
-        {(Object.keys(GROUP_LABELS) as LetterGroup[]).map(g => (
-          <button
-            key={g}
-            role="tab"
-            aria-selected={g === group}
-            className={`${styles.tab} ${g === group ? styles.tabActive : ''}`}
-            onClick={() => { setGroup(g); setSelected(null); speech.stop(); }}
-          >
-            <span>{GROUP_LABELS[g].emoji}</span>
-            <span>{GROUP_LABELS[g].label}</span>
-          </button>
-        ))}
-      </div>
-
-      {/* Letter grid */}
-      <div className={styles.grid} role="listbox" aria-label="Hebrew letters">
-        {filteredLetters.map(letter => (
-          <button
-            key={letter.id}
-            role="option"
-            aria-selected={selected?.id === letter.id}
-            className={`${styles.tile} ${selected?.id === letter.id ? styles.tileActive : ''}`}
-            style={selected?.id === letter.id
-              ? { '--tile-color': letter.accentColor } as React.CSSProperties
-              : undefined}
-            onClick={() => handleSelect(letter)}
-          >
-            <span className={`${styles.tileChar} hebrew`}>
-              {group === 'finals' && letter.finalForm ? letter.finalForm : letter.letter}
-            </span>
-            <span className={styles.tileName}>
-              {group === 'finals' && letter.finalForm ? `${letter.nameTranslit} sofit` : letter.nameTranslit}
-            </span>
-          </button>
-        ))}
-      </div>
-
-      {/* Detail panel */}
-      {selected && (
-        <div className={styles.panel} key={selected.id}>
-          <div className={styles.panelTop}>
-            <span
-              className={`${styles.panelLetter} hebrew`}
-              style={{ color: selected.accentColor }}
-            >
-              {selected.letter}
-            </span>
-            {selected.finalForm && (
-              <div className={styles.finalFormWrap}>
-                <span className={styles.finalLabel}>Final form:</span>
-                <span className={`${styles.finalChar} hebrew`}>{selected.finalForm}</span>
-              </div>
-            )}
+      <div className={styles.content}>
+        {/* Letter grid ("keyboard") — right side */}
+        <div className={styles.gridColumn}>
+          <div className={styles.tabs} role="tablist">
+            {(Object.keys(GROUP_LABELS) as LetterGroup[]).map(g => (
+              <button
+                key={g}
+                role="tab"
+                aria-selected={g === group}
+                className={`${styles.tab} ${g === group ? styles.tabActive : ''}`}
+                onClick={() => { setGroup(g); setSelected(null); speech.stop(); }}
+              >
+                <span>{GROUP_LABELS[g].emoji}</span>
+                <span>{GROUP_LABELS[g].label}</span>
+              </button>
+            ))}
           </div>
 
-          <div className={styles.panelInfo}>
-            <div className={styles.panelNames}>
-              <span className={`${styles.nameHe} hebrew`}>{selected.nameHebrew}</span>
-              <span className={styles.nameEn}>{selected.nameTranslit}</span>
-            </div>
-            <p className={styles.soundDesc}>{selected.soundDescription}</p>
-            <div className={styles.exampleRow}>
-              <span className={styles.exEmoji}>{selected.exampleEmoji}</span>
-              <span className={`${styles.exHebrew} hebrew`}>{selected.exampleWordHebrew}</span>
-              <span className={styles.exEnglish}>— {selected.exampleWordEnglish}</span>
-            </div>
+          <div className={styles.grid} role="listbox" aria-label="Hebrew letters">
+            {filteredLetters.map(letter => (
+              <button
+                key={letter.id}
+                role="option"
+                aria-selected={selected?.id === letter.id}
+                className={`${styles.tile} ${selected?.id === letter.id ? styles.tileActive : ''}`}
+                style={selected?.id === letter.id
+                  ? { '--tile-color': letter.accentColor } as React.CSSProperties
+                  : undefined}
+                onClick={() => handleSelect(letter)}
+              >
+                <span className={`${styles.tileChar} hebrew`}>
+                  {group === 'finals' && letter.finalForm ? letter.finalForm : letter.letter}
+                </span>
+                <span className={styles.tileName}>
+                  {group === 'finals' && letter.finalForm ? `${letter.nameTranslit} sofit` : letter.nameTranslit}
+                </span>
+              </button>
+            ))}
           </div>
-
-          <button
-            className={`${styles.hearBtn} ${speech.isPlaying ? styles.playing : ''}`}
-            style={{ '--btn-color': selected.accentColor } as React.CSSProperties}
-            onClick={() => speech.speakHebrew(selected.narratedText)}
-          >
-            🔊 Hear it!
-          </button>
         </div>
-      )}
 
-      {!selected && (
-        <p className={styles.hint}>Tap any letter to hear it and see details</p>
-      )}
+        {/* Detail panel — left side, always in view (no scrolling needed) */}
+        <div className={styles.detailColumn}>
+          {selected ? (
+            <div className={styles.panel} key={selected.id}>
+              <div className={styles.panelTop}>
+                <span
+                  className={`${styles.panelLetter} hebrew`}
+                  style={{ color: selected.accentColor }}
+                >
+                  {selected.letter}
+                </span>
+                {selected.finalForm && (
+                  <div className={styles.finalFormWrap}>
+                    <span className={styles.finalLabel}>Final form:</span>
+                    <span className={`${styles.finalChar} hebrew`}>{selected.finalForm}</span>
+                  </div>
+                )}
+              </div>
+
+              <div className={styles.panelInfo}>
+                <div className={styles.panelNames}>
+                  <span className={`${styles.nameHe} hebrew`}>{selected.nameHebrew}</span>
+                  <span className={styles.nameEn}>{selected.nameTranslit}</span>
+                </div>
+                <p className={styles.soundDesc}>{selected.soundDescription}</p>
+                <div className={styles.exampleRow}>
+                  <span className={styles.exEmoji}>{selected.exampleEmoji}</span>
+                  <span className={`${styles.exHebrew} hebrew`}>{selected.exampleWordHebrew}</span>
+                  <span className={styles.exEnglish}>— {selected.exampleWordEnglish}</span>
+                </div>
+              </div>
+
+              <button
+                className={`${styles.hearBtn} ${speech.isPlaying ? styles.playing : ''}`}
+                style={{ '--btn-color': selected.accentColor } as React.CSSProperties}
+                onClick={() => speech.speakHebrew(selected.narratedText)}
+              >
+                🔊 Hear it!
+              </button>
+            </div>
+          ) : (
+            <p className={styles.hint}>Tap any letter to hear it and see details</p>
+          )}
+        </div>
+      </div>
     </div>
   );
 }

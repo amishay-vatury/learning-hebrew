@@ -234,7 +234,10 @@ export function PuzzlePage() {
         aria-label="Answer slots"
       >
         {correctLetters.map((correctLetter, i) => {
-          const placedLetter = state.placed[correctLetters.length - 1 - i];
+          // .answerRow already has direction: rtl, which places the first
+          // DOM child (i = 0) on the right — so slot i maps straight to
+          // the i-th tapped letter, no index reversal needed.
+          const placedLetter = state.placed[i];
           const isCorrectSlot = state.status === 'correct';
           const isHint = hintLetter !== null && i === 0 && !placedLetter;
           return (
